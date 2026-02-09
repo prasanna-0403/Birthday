@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Adiii 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+background:linear-gradient(#fde2e4,#e2ece9);
+font-family:'Quicksand',sans-serif;
+text-align:center;
+overflow:auto;
+}
+
+.card{
+background:white;
+width:340px;
+margin:70px auto;
+padding:25px;
+border-radius:25px;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+position:relative;
+z-index:2;
+}
+
+h1{color:#ff8fab;}
+
+button{
+background:#cdb4db;
+border:none;
+color:white;
+padding:10px 15px;
+border-radius:12px;
+margin:6px;
+cursor:pointer;
+}
+
+.msg{display:none;color:#555;margin-top:10px;}
+
+.heart{
+position:absolute;
+font-size:18px;
+animation:float 7s infinite;
+}
+
+@keyframes float{
+0%{bottom:-20px;opacity:1;}
+100%{bottom:100%;opacity:0;}
+}
+
+#photo{
+width:100px;
+height:100px;
+border-radius:50%;
+background:#ffe5ec;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#999;
+margin-bottom:10px;
+}
+
+.sparkle{
+position:absolute;
+animation:sparkle 4s infinite;
+}
+
+@keyframes sparkle{
+0%{opacity:0;}
+50%{opacity:1;}
+100%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img id = "photo" src = "photo.jpg">
+
+<h1 id="type"></h1>
+
+<p>Dear <b>Adiii</b> 🤍</p>
+
+<button class="btn" onclick="openMsg(1)">Open when you wake up</button>
+
+<button class="btn" onclick="openMsg(2)">Open when you need comfort</button>
+
+<button class="btn" onclick="openMsg(3)">Open when you miss me</button>
+
+<p id="m1" class="msg">
+Good morning birthday girl ✨  
+May today feel gentle and full of love.
+</p>
+
+<p id="m2" class="msg">
+You are doing better than you think.  
+Come here, virtual hug 🫶
+</p>
+
+<p id="m3" class="msg">
+Same always.  
+Your person is right here 🤍
+</p>
+
+<br>
+<button onclick="final()">Final Surprise</button>
+
+<p id="final" class="msg">
+Some people walk into our lives quietly...
+And somehow become home.<br><br>
+
+Thank you for being my constant, my comfort and my safe place.
+Thank you for choosing me, even on ordinary days.<br><br>
+
+I wish that you get all the happiness, peace, loud laughter, and everything your heart has been waiting for.<br><br>
+
+No matter where life takes us,
+You will always have me cheering for you, praying for you,
+And loving you from wherever I am 🧿
+
+Love,<br>
+Prasanna 💕
+</p>
+
+<p id="quote"></p>
+
+</div>
+
+<script>
+// typing effect
+let text="Happy Birthday Adiii 🎂";
+let i=0;
+function type(){
+ if(i<text.length){
+ document.getElementById("type").innerHTML+=text.charAt(i);
+ i++;
+ setTimeout(type,120);
+ }
+}
+type();
+
+// open messages
+function openMsg(num) {
+  if(num === 1){
+    alert("Good morning birthday girl 🌷\n\nIf you’re reading this, your special day has officially begun. I hope today brings soft smiles, warm hugs, and little moments that make your heart happy. You deserve all the love today and always 🤍");
+  }
+
+  if(num === 2){
+  alert(" Adiii 🤍\n\nIf you opened this, I know you needed a little comfort — so here I am.\nTake a deep breath with me.\nYou don’t have to be strong all the time.\n\nYou are doing better than you think. I’m so proud of you. Even on the days you feel tired, unsure, you still show up, and that matters.\n\nRemember: you are loved, you are enough, and you never walk alone. I’m always just a thought away 🫶✨");
+}
+
+  if(num === 3){
+    alert("Hi… it’s me ✨\n\nIf you’re missing me, close your eyes for a second and imagine the tightest hug. Distance can’t change what we mean to each other. Same always — your person is right here 💕");
+  }
+}
+
+
+function final(){
+document.getElementById("final").style.display="block";
+}
+
+// floating hearts
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"%";
+h.style.color=["#ffafcc","#cdb4db","#bde0fe","#ffc8dd"][Math.floor(Math.random()*4)];
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},500);
+
+// rotating quotes
+let quotes=[
+"You are loved more than you know 🤍",
+"Soft hearts deserve soft days ✨",
+"Best friends forever 💕",
+];
+let qi=0;
+setInterval(()=>{
+document.getElementById("quote").innerHTML=quotes[qi];
+qi=(qi+1)%quotes.length;
+},2500);
+</script>
+
+</body>
+</html>
